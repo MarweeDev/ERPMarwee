@@ -1,0 +1,15 @@
+{
+  "name": "erpmarwee",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/start-dev.cjs",
+    "frontend:start": "npm run start --prefix frontend",
+    "frontend:build": "npm run build --prefix frontend",
+    "backend:start": "npm run dev --prefix backend",
+    "backend:build": "npm run build --prefix backend",
+    "prisma:generate": "npm run prisma:generate --prefix backend",
+    "prisma:migrate": "npm run prisma:migrate --prefix backend",
+    "install:all": "npm install --prefix backend && npm install --prefix frontend"
+  }
+}

@@ -1,0 +1,261 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  hr
+  finance
+  viewer
+  employee
+}
+
+enum EmployeeStatus {
+  active
+  inactive
+  terminated
+}
+
+enum EmploymentType {
+  employee
+  contractor
+  temporary
+  intern
+}
+
+enum BankAccountType {
+  savings
+  checking
+  other
+}
+
+enum CertificateStatus {
+  draft
+  issued
+  cancelled
+}
+
+model Company {
+  id           String            @id @default(uuid()) @db.Uuid
+  name         String
+  legalName    String?
+  taxId        String?
+  email        String?
+  phone        String?
+  address      String?
+  city         String?
+  country      String            @default("Colombia")
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  departments  Department[]
+  positions    Position[]
+  costCenters  CostCenter[]
+  employees    Employee[]
+  certificateTypes CertificateType[]
+  certificates Certificate[]
+  documents    Document[]
+  auditLogs    AuditLog[]
+
+  @@map("companies")
+}
+
+model Profile {
+  id                  String        @id @default(uuid()) @db.Uuid
+  fullName            String
+  email               String        @unique
+  passwordHash        String
+  role                UserRole      @default(viewer)
+  isActive            Boolean       @default(true)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  employee            Employee?
+  certificatesCreated Certificate[] @relation("CertificateCreatedBy")
+  documentsCreated    Document[]    @relation("DocumentCreatedBy")
+  auditLogs           AuditLog[]
+
+  @@map("profiles")
+}
+
+model Department {
+  id                 String       @id @default(uuid()) @db.Uuid
+  companyId          String       @db.Uuid
+  name               String
+  description        String?
+  parentDepartmentId String?      @db.Uuid
+  isActive           Boolean      @default(true)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  company            Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  parentDepartment   Department?  @relation("DepartmentTree", fields: [parentDepartmentId], references: [id], onDelete: SetNull)
+  childDepartments   Department[] @relation("DepartmentTree")
+  positions          Position[]
+  employees          Employee[]
+
+  @@index([companyId])
+  @@map("departments")
+}
+
+model Position {
+  id           String      @id @default(uuid()) @db.Uuid
+  companyId    String      @db.Uuid
+  departmentId String?     @db.Uuid
+  name         String
+  description  String?
+  isActive     Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  company      Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  employees    Employee[]
+
+  @@index([companyId])
+  @@map("positions")
+}
+
+model CostCenter {
+  id          String     @id @default(uuid()) @db.Uuid
+  companyId   String     @db.Uuid
+  code        String
+  name        String
+  description String?
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employees   Employee[]
+
+  @@unique([companyId, code])
+  @@index([companyId])
+  @@map("cost_centers")
+}
+
+model Employee {
+  id                String                @id @default(uuid()) @db.Uuid
+  companyId         String                @db.Uuid
+  profileId         String?               @unique @db.Uuid
+  costCenterId      String?               @db.Uuid
+  departmentId      String?               @db.Uuid
+  positionId        String?               @db.Uuid
+  managerEmployeeId String?               @db.Uuid
+  documentType      String                @default("CC")
+  documentNumber    String
+  firstName         String
+  lastName          String
+  email             String?
+  phone             String?
+  address           String?
+  hireDate          DateTime?
+  terminationDate   DateTime?
+  employmentType    EmploymentType        @default(employee)
+  status            EmployeeStatus        @default(active)
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  company           Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  profile           Profile?              @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  costCenter        CostCenter?           @relation(fields: [costCenterId], references: [id], onDelete: SetNull)
+  department        Department?           @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  position          Position?             @relation(fields: [positionId], references: [id], onDelete: SetNull)
+  manager           Employee?             @relation("EmployeeManager", fields: [managerEmployeeId], references: [id], onDelete: SetNull)
+  directReports     Employee[]            @relation("EmployeeManager")
+  bankAccounts      EmployeeBankAccount[]
+  certificates      Certificate[]
+  documents         Document[]
+
+  @@unique([companyId, documentNumber])
+  @@index([companyId])
+  @@index([managerEmployeeId])
+  @@map("employees")
+}
+
+model EmployeeBankAccount {
+  id            String          @id @default(uuid()) @db.Uuid
+  employeeId    String          @db.Uuid
+  bankName      String
+  accountType   BankAccountType
+  accountNumber String
+  accountHolder String?
+  isPrimary     Boolean         @default(true)
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  employee      Employee        @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
+  @@map("employee_bank_accounts")
+}
+
+model CertificateType {
+  id           String        @id @default(uuid()) @db.Uuid
+  companyId    String        @db.Uuid
+  name         String
+  description  String?
+  templateKey  String?
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  company      Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  certificates Certificate[]
+
+  @@index([companyId])
+  @@map("certificate_types")
+}
+
+model Certificate {
+  id                String             @id @default(uuid()) @db.Uuid
+  companyId         String             @db.Uuid
+  employeeId        String             @db.Uuid
+  certificateTypeId String?            @db.Uuid
+  title             String
+  status            CertificateStatus  @default(draft)
+  filePath          String?
+  issuedAt          DateTime?
+  createdById       String?            @db.Uuid
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  company           Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employee          Employee           @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  certificateType   CertificateType?   @relation(fields: [certificateTypeId], references: [id], onDelete: SetNull)
+  createdBy         Profile?           @relation("CertificateCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([employeeId])
+  @@map("certificates")
+}
+
+model Document {
+  id           String    @id @default(uuid()) @db.Uuid
+  companyId    String    @db.Uuid
+  employeeId   String?   @db.Uuid
+  title        String
+  documentType String
+  filePath     String
+  createdById  String?   @db.Uuid
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  company      Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employee     Employee? @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  createdBy    Profile?  @relation("DocumentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([employeeId])
+  @@map("documents")
+}
+
+model AuditLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  companyId      String?  @db.Uuid
+  actorProfileId String?  @db.Uuid
+  action         String
+  entityName     String
+  entityId       String?  @db.Uuid
+  metadata       Json     @default("{}")
+  createdAt      DateTime @default(now())
+  company        Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  actorProfile   Profile? @relation(fields: [actorProfileId], references: [id], onDelete: SetNull)
+
+  @@index([companyId])
+  @@map("audit_logs")
+}

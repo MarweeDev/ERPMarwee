@@ -1,0 +1,45 @@
+<section class="admin-shell">
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <img src="/img/marw_logo_minima.png" alt="Marwee">
+            <div>
+                <strong>Marwee ERP</strong>
+                <small>Operacion interna</small>
+            </div>
+        </div>
+
+        <div class="admin-context">
+            <span>Workspace</span>
+            <strong>Marwee SAS</strong>
+        </div>
+
+        <nav class="admin-nav" aria-label="Modulos ERP">
+            <a
+                *ngFor="let item of navigationItems"
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+                <span><i [ngClass]="item.icon"></i></span>
+                {{ item.label }}
+            </a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        <header class="admin-topbar">
+            <div>
+                <span>ERP interno</span>
+                <strong>Operacion Marwee</strong>
+            </div>
+            <div class="topbar-actions">
+                <label>
+                    <span>Buscar</span>
+                    <input type="search" placeholder="Colaborador, certificado, documento">
+                </label>
+                <button type="button">MR</button>
+            </div>
+        </header>
+
+        <router-outlet></router-outlet>
+    </main>
+</section>

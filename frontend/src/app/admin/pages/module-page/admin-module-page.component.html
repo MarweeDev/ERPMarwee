@@ -1,0 +1,77 @@
+<section class="module-page">
+    <div class="module-header">
+        <div>
+            <span>{{ page.eyebrow }}</span>
+            <h1>{{ page.title }}</h1>
+            <p>{{ page.description }}</p>
+        </div>
+        <button type="button">
+            <span>+</span>
+            {{ page.actions[0] }}
+        </button>
+    </div>
+
+    <div class="stats-grid">
+        <article *ngFor="let stat of page.stats; let index = index">
+            <small>Indicador {{ index + 1 }}</small>
+            <strong>{{ stat }}</strong>
+        </article>
+    </div>
+
+    <section class="module-focus" [ngClass]="page.tone">
+        <article class="focus-card" *ngFor="let insight of page.insights">
+            <i class="fa-solid fa-circle-check"></i>
+            <p>{{ insight }}</p>
+        </article>
+        <article class="workflow-card">
+            <strong>Flujo sugerido</strong>
+            <ol>
+                <li *ngFor="let step of page.workflow">{{ step }}</li>
+            </ol>
+        </article>
+    </section>
+
+    <section class="workbench">
+        <div class="workbench-toolbar">
+            <div>
+                <strong>Vista principal</strong>
+                <span>Interfaz lista para conectar registros reales desde la API</span>
+            </div>
+            <div class="actions">
+                <button type="button" *ngFor="let action of page.actions">{{ action }}</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <label>
+                <span>Busqueda</span>
+                <input type="search" placeholder="Filtrar registros">
+            </label>
+            <label>
+                <span>Estado</span>
+                <select>
+                    <option>Todos</option>
+                    <option>Activos</option>
+                    <option>Pendientes</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th *ngFor="let column of page.columns">{{ column }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td *ngFor="let column of page.columns">
+                            <span class="empty-cell">{{ page.emptyState || 'Pendiente' }}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>

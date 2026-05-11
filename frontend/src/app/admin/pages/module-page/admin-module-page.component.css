@@ -1,0 +1,300 @@
+.module-page {
+    display: grid;
+    gap: 18px;
+}
+
+.module-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e1e7ee;
+    border-radius: 8px;
+    box-shadow: 0 16px 36px rgba(22, 35, 48, 0.06);
+}
+
+.module-header span {
+    color: #ff4b23;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.module-header h1 {
+    margin: 6px 0 8px;
+    color: #1f2933;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.module-header p {
+    max-width: 720px;
+    margin: 0;
+    color: #607080;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.module-header button,
+.actions button {
+    min-height: 38px;
+    padding: 8px 14px;
+    color: #ffffff;
+    background: #ff4b23;
+    border: 1px solid #ff4b23;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.module-header button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: 0 12px 24px rgba(255, 75, 35, 0.22);
+}
+
+.module-header button span {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    color: #ff4b23;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.module-focus {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.focus-card,
+.workflow-card {
+    background: #ffffff;
+    border: 1px solid #e1e7ee;
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(22, 35, 48, 0.05);
+}
+
+.focus-card {
+    display: flex;
+    gap: 12px;
+    min-height: 92px;
+    padding: 16px;
+}
+
+.focus-card i {
+    color: #ff4b23;
+    margin-top: 2px;
+}
+
+.focus-card p {
+    margin: 0;
+    color: #52616f;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.workflow-card {
+    grid-column: span 3;
+    padding: 16px;
+}
+
+.workflow-card strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #1f2933;
+    font-size: 14px;
+}
+
+.workflow-card ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.workflow-card li {
+    padding: 12px;
+    color: #52616f;
+    background: #f7f9fb;
+    border: 1px solid #e2e8ef;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.stats-grid article,
+.workbench {
+    background: #ffffff;
+    border: 1px solid #e1e7ee;
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(22, 35, 48, 0.05);
+}
+
+.stats-grid article {
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+}
+
+.stats-grid article::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 75, 35, 0.10);
+    border-radius: 8px;
+}
+
+.stats-grid small,
+.workbench-toolbar span {
+    display: block;
+    color: #728191;
+    font-size: 12px;
+}
+
+.stats-grid strong {
+    display: block;
+    margin-top: 8px;
+    color: #1f2933;
+    font-size: 17px;
+}
+
+.workbench {
+    overflow: hidden;
+}
+
+.workbench-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border-bottom: 1px solid #e1e7ee;
+}
+
+.workbench-toolbar strong {
+    display: block;
+    color: #1f2933;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.actions button {
+    color: #1f2933;
+    background: #ffffff;
+    border-color: #cad4df;
+}
+
+.actions button:first-child {
+    color: #ffffff;
+    background: #ff4b23;
+    border-color: #ff4b23;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 220px;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #fbfcfd;
+    border-bottom: 1px solid #e1e7ee;
+}
+
+.filters label {
+    display: grid;
+    gap: 6px;
+}
+
+.filters span {
+    color: #728191;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    color: #1f2933;
+    background: #ffffff;
+    border: 1px solid #d9e2eb;
+    border-radius: 7px;
+    outline: none;
+}
+
+.table-shell {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f5;
+}
+
+th {
+    color: #52616f;
+    background: #f7f9fb;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.empty-cell {
+    display: inline-block;
+    color: #8996a3;
+    font-size: 13px;
+}
+
+@media (max-width: 760px) {
+    .module-header,
+    .workbench-toolbar {
+        flex-direction: column;
+    }
+
+    .module-header button,
+    .actions,
+    .actions button {
+        width: 100%;
+    }
+
+    .stats-grid,
+    .filters,
+    .module-focus,
+    .workflow-card ol {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow-card {
+        grid-column: auto;
+    }
+}
