@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
   selector: 'app-admin-layout',
@@ -10,6 +11,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './admin-layout.component.css'
 })
 export class AdminLayoutComponent {
+  public readonly user$;
   public readonly navigationItems = [
     { label: 'Dashboard', route: '/admin/dashboard', icon: 'fa-solid fa-chart-line' },
     { label: 'Colaboradores', route: '/admin/colaboradores', icon: 'fa-solid fa-user-tie' },
@@ -23,4 +25,12 @@ export class AdminLayoutComponent {
     { label: 'Usuarios y roles', route: '/admin/usuarios-roles', icon: 'fa-solid fa-user-shield' },
     { label: 'Auditoria', route: '/admin/auditoria', icon: 'fa-solid fa-clipboard-check' }
   ];
+
+  constructor(private readonly auth: AuthService) {
+    this.user$ = this.auth.user$;
+  }
+
+  public logout() {
+    this.auth.logout();
+  }
 }

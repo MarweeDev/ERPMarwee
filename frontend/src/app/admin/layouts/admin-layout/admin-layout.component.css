@@ -207,7 +207,8 @@
     outline: 0;
 }
 
-.topbar-actions button {
+.profile-button,
+.logout-button {
     width: 40px;
     height: 40px;
     color: #ffffff;
@@ -215,6 +216,12 @@
     background: #ff4b23;
     border: 0;
     border-radius: 8px;
+}
+
+.logout-button {
+    color: #1f2933;
+    background: #ffffff;
+    border: 1px solid #dde5ed;
 }
 
 @media (max-width: 900px) {

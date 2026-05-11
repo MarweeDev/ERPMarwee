@@ -16,25 +16,10 @@
     </div>
 
     <div class="dashboard-grid">
-        <article>
-            <small>Colaboradores</small>
-            <strong>0</strong>
-            <p>Registros activos pendientes por cargar.</p>
-        </article>
-        <article>
-            <small>Certificados</small>
-            <strong>0</strong>
-            <p>Documentos generados en el periodo actual.</p>
-        </article>
-        <article>
-            <small>Centros de costo</small>
-            <strong>0</strong>
-            <p>Estructura financiera lista para parametrizar.</p>
-        </article>
-        <article>
-            <small>Auditoria</small>
-            <strong>0</strong>
-            <p>Eventos administrativos registrados hoy.</p>
+        <article *ngFor="let metric of metrics">
+            <small>{{ metric.label }}</small>
+            <strong>{{ metric.value }}</strong>
+            <p>{{ metric.text }}</p>
         </article>
     </div>
 

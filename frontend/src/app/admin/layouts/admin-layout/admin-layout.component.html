@@ -36,7 +36,12 @@
                     <span>Buscar</span>
                     <input type="search" placeholder="Colaborador, certificado, documento">
                 </label>
-                <button type="button">MR</button>
+                <button type="button" class="profile-button" *ngIf="user$ | async as user" [title]="user.fullName">
+                    {{ user.fullName.slice(0, 2).toUpperCase() }}
+                </button>
+                <button type="button" class="logout-button" (click)="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
             </div>
         </header>
 

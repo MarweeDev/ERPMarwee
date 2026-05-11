@@ -50,6 +50,7 @@ model Company {
   address      String?
   city         String?
   country      String            @default("Colombia")
+  isActive     Boolean           @default(true)
   createdAt    DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
   departments  Department[]
@@ -233,6 +234,7 @@ model Document {
   title        String
   documentType String
   filePath     String
+  isActive     Boolean   @default(true)
   createdById  String?   @db.Uuid
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt

@@ -1,40 +1,29 @@
-import { Router } from 'express';
 import { prisma } from '../../db/prisma.js';
-import { createEmployeeSchema } from './employees.schemas.js';
+import { createCrudRouter } from '../common/crud-router.js';
+import { createEmployeeSchema, updateEmployeeSchema } from './employees.schemas.js';
 
-export const employeesRouter = Router();
+function mapEmployeeDates(data: any) {
+  return {
+    ...data,
+    hireDate: data.hireDate ? new Date(data.hireDate) : data.hireDate,
+    terminationDate: data.terminationDate ? new Date(data.terminationDate) : data.terminationDate
+  };
+}
 
-employeesRouter.get('/', async (_, res, next) => {
-  try {
-    const employees = await prisma.employee.findMany({
-      orderBy: [{ firstName: 'asc' }, { lastName: 'asc' }],
-      include: {
-        costCenter: true,
-        department: true,
-        position: true,
-        manager: true
-      }
-    });
-
-    res.json({ data: employees });
-  } catch (error) {
-    next(error);
-  }
-});
-
-employeesRouter.post('/', async (req, res, next) => {
-  try {
-    const data = createEmployeeSchema.parse(req.body);
-
-    const employee = await prisma.employee.create({
-      data: {
-        ...data,
-        hireDate: data.hireDate ? new Date(data.hireDate) : undefined
-      }
-    });
-
-    res.status(201).json({ data: employee });
-  } catch (error) {
-    next(error);
-  }
+export const employeesRouter = createCrudRouter({
+  entityName: 'employees',
+  delegate: prisma.employee,
+  createSchema: createEmployeeSchema,
+  updateSchema: updateEmployeeSchema,
+  searchFields: ['documentNumber', 'firstName', 'lastName', 'email'],
+  include: {
+    costCenter: true,
+    department: true,
+    position: true,
+    manager: true
+  },
+  defaultOrderBy: [{ firstName: 'asc' }, { lastName: 'asc' }],
+  deactivateData: { status: 'inactive' },
+  transformCreate: mapEmployeeDates,
+  transformUpdate: mapEmployeeDates
 });

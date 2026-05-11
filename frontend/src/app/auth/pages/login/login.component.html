@@ -1,7 +1,26 @@
 <section class="login-page">
-    <div class="login-panel">
+    <form class="login-panel" [formGroup]="form" (ngSubmit)="submit()">
         <img src="/img/marw_logo_home.png" alt="Logo Marwee">
+        <span>ERP Marwee</span>
         <h1>Acceso administrativo</h1>
-        <p>Entrada reservada para la operacion interna de Marwee.</p>
-    </div>
+        <p>Ingresa con tu usuario interno para operar colaboradores, certificados y documentos.</p>
+
+        <label>
+            Correo
+            <input type="email" formControlName="email" autocomplete="email">
+        </label>
+
+        <label>
+            Password
+            <input type="password" formControlName="password" autocomplete="current-password">
+        </label>
+
+        <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <button type="submit" [disabled]="isLoading">
+            {{ isLoading ? 'Validando...' : 'Ingresar' }}
+        </button>
+
+        <small>Demo: admin&#64;marwee.co / Admin123*</small>
+    </form>
 </section>
