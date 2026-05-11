@@ -104,6 +104,12 @@ export function createCrudRouter(options: CrudRouterOptions) {
 
   router.put('/:id', validateBody(options.updateSchema), asyncHandler(async (req: AuthRequest, res) => {
     const data = options.transformUpdate ? options.transformUpdate(req.body) : req.body;
+
+    if (data.managerEmployeeId && data.managerEmployeeId === req.params.id) {
+      res.status(400).json({ message: 'Un colaborador no puede ser su propio lider.' });
+      return;
+    }
+
     const item = await options.delegate.update({
       where: { id: req.params.id },
       data,

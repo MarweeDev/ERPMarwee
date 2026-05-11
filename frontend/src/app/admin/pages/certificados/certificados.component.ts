@@ -14,6 +14,9 @@ export class CertificadosComponent {
     eyebrow: 'Gestion documental',
     description: 'Registra metadata de certificados emitidos o en borrador.',
     endpoint: 'certificates',
+    uploadFolder: 'certificates',
+    previewFileKey: 'filePath',
+    automations: ['Generar metadata desde colaborador', 'Sugerir titulo de certificado', 'Marcar como emitido'],
     columns: [
       { key: 'title', label: 'Certificado' },
       { key: 'employee.firstName', label: 'Colaborador' },
@@ -37,7 +40,7 @@ export class CertificadosComponent {
           { label: 'Anulado', value: 'cancelled' }
         ]
       },
-      { key: 'filePath', label: 'Ruta archivo' },
+      { key: 'filePath', label: 'Archivo', type: 'file' },
       { key: 'issuedAt', label: 'Fecha emision', type: 'date' }
     ]
   };

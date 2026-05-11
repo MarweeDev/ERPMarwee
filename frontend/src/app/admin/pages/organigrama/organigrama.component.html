@@ -1,0 +1,79 @@
+<section class="org-page">
+    <header class="page-header">
+        <div>
+            <span>Jerarquia</span>
+            <h1>Organigrama</h1>
+            <p>Visualiza la estructura de liderazgo entre colaboradores, areas y cargos.</p>
+        </div>
+        <button type="button" (click)="load()">
+            <i class="fa-solid fa-rotate"></i>
+            Actualizar
+        </button>
+    </header>
+
+    <section class="automation-strip">
+        <article>
+            <i class="fa-solid fa-sitemap"></i>
+            <strong>Arbol automatico</strong>
+            <p>{{ flatEmployees.length }} colaboradores cargados desde la API.</p>
+        </article>
+        <article>
+            <i class="fa-solid fa-user-check"></i>
+            <strong>Validacion visual</strong>
+            <p>{{ roots.length }} colaboradores bajo raiz CEO.</p>
+        </article>
+        <article>
+            <i class="fa-solid fa-building-user"></i>
+            <strong>Contexto de area</strong>
+            <p>{{ orphanEmployees.length }} colaboradores reasignados visualmente al CEO.</p>
+        </article>
+    </section>
+
+    <div class="state" *ngIf="isLoading">Cargando organigrama...</div>
+    <div class="state error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <section class="org-workspace" *ngIf="!isLoading && !errorMessage">
+        <section class="tree-canvas">
+            <div class="canvas-toolbar">
+                <button type="button" (click)="zoomOut()"><i class="fa-solid fa-minus"></i></button>
+                <span>{{ (zoom * 100).toFixed(0) }}%</span>
+                <button type="button" (click)="zoomIn()"><i class="fa-solid fa-plus"></i></button>
+                <button type="button" (click)="resetZoom()">Reset</button>
+            </div>
+
+            <div class="tree-viewport">
+                <div class="tree-scale" [style.transform]="'scale(' + zoom + ')'">
+                    <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: ceoPlaceholder }"></ng-container>
+                </div>
+            </div>
+        </section>
+
+        <aside class="people-index">
+            <strong>Todos los colaboradores</strong>
+            <article *ngFor="let employee of flatEmployees">
+                <span>{{ fullName(employee) }}</span>
+                <small>{{ employee.position?.name || 'Sin cargo' }}</small>
+                <em>{{ leaderName(employee) }}</em>
+            </article>
+        </aside>
+    </section>
+
+    <ng-template #nodeTemplate let-node>
+        <div class="tree-node">
+            <article class="person-card">
+                <div class="avatar">{{ node.firstName.slice(0, 1) }}{{ node.lastName.slice(0, 1) }}</div>
+                <div>
+                    <strong>{{ fullName(node) }}</strong>
+                    <span>{{ node.position?.name || 'Sin cargo' }}</span>
+                    <small>{{ node.department?.name || 'Sin area' }}</small>
+                </div>
+            </article>
+
+            <div class="children" *ngIf="node.children.length > 0">
+                <ng-container *ngFor="let child of node.children">
+                    <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: child }"></ng-container>
+                </ng-container>
+            </div>
+        </div>
+    </ng-template>
+</section>

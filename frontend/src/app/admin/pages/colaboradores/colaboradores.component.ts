@@ -15,6 +15,7 @@ export class ColaboradoresComponent {
     description: 'Gestiona colaboradores, cargos, areas y centros de costo asociados.',
     endpoint: 'employees',
     searchPlaceholder: 'Buscar por documento, nombre o correo',
+    automations: ['Crear desde plantilla', 'Asignar datos por defecto', 'Completar desde documento'],
     columns: [
       { key: 'documentNumber', label: 'Documento' },
       { key: 'firstName', label: 'Nombre' },

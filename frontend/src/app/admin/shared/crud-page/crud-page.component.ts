@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CrudService } from '../../../core/data/crud.service';
 import { CrudField, CrudOption, CrudPageConfig } from './crud-page.types';
 
@@ -19,12 +20,16 @@ export class CrudPageComponent implements OnInit {
   public errorMessage = '';
   public search = '';
   public selected: Record<string, any> | null = null;
+  public previewUrl: SafeResourceUrl | null = null;
+  private previewObjectUrl = '';
+  public previewTitle = '';
   public options: Record<string, CrudOption[]> = {};
   public readonly form;
 
   constructor(
     private readonly fb: FormBuilder,
-    private readonly crud: CrudService
+    private readonly crud: CrudService,
+    private readonly sanitizer: DomSanitizer
   ) {
     this.form = this.fb.group({});
   }
@@ -96,6 +101,46 @@ export class CrudPageComponent implements OnInit {
       next: () => this.load(),
       error: () => this.errorMessage = 'No fue posible desactivar el registro.'
     });
+  }
+
+  public upload(event: Event, field: CrudField) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+
+    if (!file || !this.config.uploadFolder) return;
+
+    this.errorMessage = '';
+    this.crud.uploadFile(file, this.config.uploadFolder).subscribe({
+      next: (response) => this.form.patchValue({ [field.key]: response.data.filePath }),
+      error: () => this.errorMessage = 'No fue posible cargar el archivo.'
+    });
+  }
+
+  public preview(row: Record<string, any>) {
+    const key = this.config.previewFileKey ?? 'filePath';
+    const filePath = this.readValue(row, key);
+
+    if (!filePath) {
+      this.errorMessage = 'Este registro no tiene archivo para previsualizar.';
+      return;
+    }
+
+    this.crud.previewFile(filePath).subscribe({
+      next: (blob) => {
+        if (this.previewObjectUrl) URL.revokeObjectURL(this.previewObjectUrl);
+        this.previewObjectUrl = URL.createObjectURL(blob);
+        this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewObjectUrl);
+        this.previewTitle = this.display(row, 'title');
+      },
+      error: () => this.errorMessage = 'No fue posible abrir la vista previa.'
+    });
+  }
+
+  public closePreview() {
+    if (this.previewObjectUrl) URL.revokeObjectURL(this.previewObjectUrl);
+    this.previewObjectUrl = '';
+    this.previewUrl = null;
+    this.previewTitle = '';
   }
 
   public display(row: Record<string, any>, key: string) {

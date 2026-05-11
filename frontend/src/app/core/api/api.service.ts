@@ -42,4 +42,15 @@ export class ApiService {
   public deactivate<T>(endpoint: string, id: string): Observable<ApiResponse<T>> {
     return this.http.patch<ApiResponse<T>>(`${API_BASE_URL}/${endpoint}/${id}/deactivate`, {});
   }
+
+  public uploadFile(file: File, folder: 'documents' | 'certificates'): Observable<ApiResponse<{ filePath: string }>> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('folder', folder);
+    return this.http.post<ApiResponse<{ filePath: string }>>(`${API_BASE_URL}/files/upload`, formData);
+  }
+
+  public previewFile(filePath: string) {
+    return this.http.get(`${API_BASE_URL}/files/preview/${filePath}`, { responseType: 'blob' });
+  }
 }

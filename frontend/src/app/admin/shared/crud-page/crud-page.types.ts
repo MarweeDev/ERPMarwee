@@ -1,4 +1,4 @@
-export type CrudFieldType = 'text' | 'email' | 'date' | 'select' | 'checkbox';
+export type CrudFieldType = 'text' | 'email' | 'date' | 'select' | 'checkbox' | 'file';
 
 export interface CrudOption {
   label: string;
@@ -30,4 +30,7 @@ export interface CrudPageConfig {
   fields: CrudField[];
   searchPlaceholder?: string;
   readOnly?: boolean;
+  uploadFolder?: 'documents' | 'certificates';
+  previewFileKey?: string;
+  automations?: string[];
 }

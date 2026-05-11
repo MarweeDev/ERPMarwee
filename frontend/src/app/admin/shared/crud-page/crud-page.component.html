@@ -10,6 +10,13 @@
     <section class="workspace">
         <aside class="form-panel" *ngIf="!config.readOnly">
             <h2>{{ selected ? 'Editar registro' : 'Nuevo registro' }}</h2>
+            <div class="automation-panel" *ngIf="config.automations?.length">
+                <strong>Automatizaciones sugeridas</strong>
+                <button type="button" *ngFor="let automation of config.automations">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    {{ automation }}
+                </button>
+            </div>
             <form [formGroup]="form" (ngSubmit)="save()">
                 <label *ngFor="let field of config.fields">
                     {{ field.label }}
@@ -25,6 +32,11 @@
                     </select>
 
                     <input *ngIf="field.type === 'checkbox'" type="checkbox" [formControlName]="field.key">
+
+                    <div class="file-control" *ngIf="field.type === 'file'">
+                        <input type="file" accept="application/pdf,image/png,image/jpeg,image/webp" (change)="upload($event, field)">
+                        <input type="text" [formControlName]="field.key" placeholder="Ruta del archivo cargado">
+                    </div>
                 </label>
 
                 <div class="form-actions">
@@ -60,6 +72,7 @@
                             <td *ngFor="let column of config.columns">{{ display(row, column.key) }}</td>
                             <td>
                                 <button type="button" (click)="edit(row)" *ngIf="!config.readOnly">Editar</button>
+                                <button type="button" (click)="preview(row)" *ngIf="config.previewFileKey">Preview</button>
                                 <button type="button" class="danger" (click)="deactivate(row)" *ngIf="!config.readOnly">Desactivar</button>
                             </td>
                         </tr>
@@ -67,5 +80,15 @@
                 </table>
             </div>
         </section>
+    </section>
+
+    <section class="preview-backdrop" *ngIf="previewUrl">
+        <div class="preview-panel">
+            <header>
+                <strong>{{ previewTitle || 'Vista previa' }}</strong>
+                <button type="button" (click)="closePreview()">Cerrar</button>
+            </header>
+            <iframe [src]="previewUrl" title="Vista previa de archivo"></iframe>
+        </div>
     </section>
 </section>

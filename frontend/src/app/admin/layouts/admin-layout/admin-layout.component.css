@@ -1,4 +1,5 @@
 :host {
+    --sidebar-width: 292px;
     display: block;
     min-height: 100vh;
     color: #1f2933;
@@ -18,7 +19,7 @@
     top: 0;
     bottom: 0;
     z-index: 10;
-    width: 292px;
+    width: var(--sidebar-width);
     height: 100vh;
     overflow-y: auto;
     scrollbar-width: none;
@@ -28,6 +29,7 @@
         linear-gradient(180deg, rgba(255, 75, 35, 0.17), transparent 26%),
         #121c27;
     border-right: 1px solid rgba(255, 255, 255, 0.10);
+    transition: width .22s ease, padding .22s ease;
 }
 
 .admin-sidebar::-webkit-scrollbar {
@@ -55,6 +57,22 @@
 .admin-brand strong,
 .admin-brand small {
     display: block;
+}
+
+.brand-text {
+    min-width: 0;
+}
+
+.sidebar-toggle {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
 }
 
 .admin-brand strong {
@@ -111,6 +129,15 @@
     transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
+.admin-nav a strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .admin-nav a span {
     display: grid;
     width: 30px;
@@ -142,8 +169,55 @@
 
 .admin-content {
     min-width: 0;
-    margin-left: 292px;
+    margin-left: var(--sidebar-width);
     padding: 22px 30px 42px;
+    transition: margin-left .22s ease;
+}
+
+.sidebar-collapsed {
+    --sidebar-width: 84px;
+}
+
+.sidebar-collapsed .admin-sidebar {
+    padding: 20px 12px;
+}
+
+.sidebar-collapsed .admin-brand {
+    justify-content: center;
+    padding: 4px 0 16px;
+}
+
+.sidebar-collapsed .admin-brand img {
+    width: 42px;
+    height: 42px;
+}
+
+.sidebar-collapsed .brand-text,
+.sidebar-collapsed .admin-context,
+.sidebar-collapsed .admin-nav a strong {
+    display: none;
+}
+
+.sidebar-collapsed .sidebar-toggle {
+    position: absolute;
+    right: -14px;
+    top: 26px;
+    width: 28px;
+    height: 28px;
+    color: #1f2933;
+    background: #ffffff;
+    border-color: #e1e7ee;
+    box-shadow: 0 8px 18px rgba(18, 28, 39, 0.18);
+}
+
+.sidebar-collapsed .admin-nav a {
+    justify-content: center;
+    padding: 8px;
+}
+
+.sidebar-collapsed .admin-nav a span {
+    width: 36px;
+    height: 36px;
 }
 
 .admin-topbar {
@@ -239,6 +313,25 @@
     .admin-content {
         margin-left: 0;
         padding: 18px;
+    }
+
+    .sidebar-collapsed {
+        --sidebar-width: auto;
+    }
+
+    .sidebar-collapsed .brand-text,
+    .sidebar-collapsed .admin-context,
+    .sidebar-collapsed .admin-nav a strong {
+        display: block;
+    }
+
+    .sidebar-collapsed .admin-nav a {
+        justify-content: flex-start;
+    }
+
+    .sidebar-collapsed .sidebar-toggle {
+        position: static;
+        margin-left: auto;
     }
 
     .topbar-actions label {

@@ -14,6 +14,7 @@ import { certificateTypesRouter } from './modules/certificate-types/certificate-
 import { certificatesRouter } from './modules/certificates/certificates.routes.js';
 import { documentsRouter } from './modules/documents/documents.routes.js';
 import { auditRouter } from './modules/audit/audit.routes.js';
+import { filesRouter } from './modules/files/files.routes.js';
 import { errorHandler } from './middleware/error-handler.js';
 
 export function createServer() {
@@ -35,6 +36,7 @@ export function createServer() {
   app.use('/api/certificates', certificatesRouter);
   app.use('/api/documents', documentsRouter);
   app.use('/api/audit', auditRouter);
+  app.use('/api/files', filesRouter);
 
   app.use((_, res) => {
     res.status(404).json({ message: 'Route not found' });

@@ -20,4 +20,12 @@ export class CrudService {
   public deactivate(endpoint: string, id: string) {
     return this.api.deactivate<Record<string, any>>(endpoint, id);
   }
+
+  public uploadFile(file: File, folder: 'documents' | 'certificates') {
+    return this.api.uploadFile(file, folder);
+  }
+
+  public previewFile(filePath: string) {
+    return this.api.previewFile(filePath);
+  }
 }

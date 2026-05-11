@@ -12,6 +12,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 })
 export class AdminLayoutComponent {
   public readonly user$;
+  public isCollapsed = false;
   public readonly navigationItems = [
     { label: 'Dashboard', route: '/admin/dashboard', icon: 'fa-solid fa-chart-line' },
     { label: 'Colaboradores', route: '/admin/colaboradores', icon: 'fa-solid fa-user-tie' },
@@ -32,5 +33,9 @@ export class AdminLayoutComponent {
 
   public logout() {
     this.auth.logout();
+  }
+
+  public toggleSidebar() {
+    this.isCollapsed = !this.isCollapsed;
   }
 }

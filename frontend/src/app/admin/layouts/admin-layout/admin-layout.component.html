@@ -1,11 +1,14 @@
-<section class="admin-shell">
+<section class="admin-shell" [class.sidebar-collapsed]="isCollapsed">
     <aside class="admin-sidebar">
         <div class="admin-brand">
             <img src="/img/marw_logo_minima.png" alt="Marwee">
-            <div>
+            <div class="brand-text">
                 <strong>Marwee ERP</strong>
                 <small>Operacion interna</small>
             </div>
+            <button type="button" class="sidebar-toggle" (click)="toggleSidebar()" [attr.aria-label]="isCollapsed ? 'Expandir menu' : 'Contraer menu'">
+                <i class="fa-solid" [ngClass]="isCollapsed ? 'fa-chevron-right' : 'fa-chevron-left'"></i>
+            </button>
         </div>
 
         <div class="admin-context">
@@ -18,9 +21,10 @@
                 *ngFor="let item of navigationItems"
                 [routerLink]="item.route"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                [title]="item.label">
                 <span><i [ngClass]="item.icon"></i></span>
-                {{ item.label }}
+                <strong>{{ item.label }}</strong>
             </a>
         </nav>
     </aside>

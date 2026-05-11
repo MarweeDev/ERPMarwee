@@ -14,6 +14,9 @@ export class DocumentosComponent {
     eyebrow: 'Archivo interno',
     description: 'Guarda metadata de soportes, contratos y archivos administrativos.',
     endpoint: 'documents',
+    uploadFolder: 'documents',
+    previewFileKey: 'filePath',
+    automations: ['Clasificar por tipo de archivo', 'Asociar a colaborador seleccionado', 'Sugerir ruta documental'],
     columns: [
       { key: 'title', label: 'Documento' },
       { key: 'documentType', label: 'Tipo' },
@@ -26,7 +29,7 @@ export class DocumentosComponent {
       { key: 'employeeId', label: 'Colaborador', type: 'select', optionsEndpoint: 'employees' },
       { key: 'title', label: 'Titulo', required: true },
       { key: 'documentType', label: 'Tipo documento', required: true },
-      { key: 'filePath', label: 'Ruta archivo', required: true }
+      { key: 'filePath', label: 'Archivo', type: 'file', required: true }
     ]
   };
 }
